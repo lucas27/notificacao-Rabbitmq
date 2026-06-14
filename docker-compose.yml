@@ -1,0 +1,28 @@
+name: notificabot
+services:
+  db:
+    container_name: postgres
+    image: postgres:14.23-alpine3.23
+    environment:
+      - POSTGRES_USER=db_postgres
+      - POSTGRES_PASSWORD=12345678
+      - POSTGRES_DB=notificabot
+    ports:
+      - 5432:5432
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  rabbitmq:
+    container_name: rabbitmq
+    image: rabbitmq:4.2.7-management-alpine
+    restart: always
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=12345678
+    ports:
+      - 5672:5672
+      - 15672:15672
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+volumes:
+  db_data:
+  rabbitmq_data:

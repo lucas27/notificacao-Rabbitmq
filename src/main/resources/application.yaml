@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: NotificaBot
+  jpa:
+    hibernate:
+      ddl-auto: update
+  config:
+    import: optional:file:.env[.properties]
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+  datasource:
+    url: jdbc:postgresql://localhost:5432/notificabot
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+springdoc:
+  swagger-ui:
+    enabled: true
+app:
+  rabbitmq:
+    queue: notificabot-queue
+    exchange: notificabot-exchange
+    routing-key: notificabot-routing-key
